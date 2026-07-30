@@ -116,6 +116,10 @@ Output: `output/raw_logs.jsonl`, `output/sessions.jsonl`, `output/alerts.jsonl`.
 - Possible multi-technique session chains for more realistic correlation-rule testing.
 - Expand beyond one primary log format per technique (several techniques apply to multiple cloud providers).
 
+## License
+
+MIT, see `LICENSE`.
+
 ## Hardware
 
 Mac Mini M4, 16GB unified memory. This is the ceiling for everything, generation runs fine on it; Phase 2 fine-tuning targets a 7-8B model with QLoRA via `mlx-lm`, starting at 3B for fast iteration before committing to a longer run.
