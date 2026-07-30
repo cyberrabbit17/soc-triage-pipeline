@@ -1,0 +1,98 @@
+[
+  {
+    "technique_id": "T1078.004",
+    "technique_name": "Valid Accounts: Cloud Accounts",
+    "tactic": "Initial Access / Persistence / Defense Evasion",
+    "applicable_formats": ["cloudtrail", "azure_activity", "gcp_audit"],
+    "tp_pattern": "Console login from an anomalous ASN/geo for that principal, no prior baseline, followed by reconnaissance API calls within minutes.",
+    "fp_pattern": "Legitimate employee travel or a new VPN egress point producing a new source IP/geo, with no follow-on recon."
+  },
+  {
+    "technique_id": "T1098",
+    "technique_name": "Account Manipulation",
+    "tactic": "Persistence",
+    "applicable_formats": ["cloudtrail", "azure_activity", "gcp_audit"],
+    "tp_pattern": "New access key or IAM policy attached to a low-privilege account shortly after that account's first suspicious activity.",
+    "fp_pattern": "Routine key rotation or IaC pipeline run (Terraform/CDK) performing the same API calls on a schedule."
+  },
+  {
+    "technique_id": "T1562.001",
+    "technique_name": "Disable or Modify Cloud Logs",
+    "tactic": "Defense Evasion",
+    "applicable_formats": ["cloudtrail", "azure_activity", "gcp_audit"],
+    "tp_pattern": "CloudTrail/GuardDuty/Security Center disabled or modified immediately before other suspicious actions.",
+    "fp_pattern": "Planned maintenance window where logging is intentionally paused per a change ticket."
+  },
+  {
+    "technique_id": "T1526",
+    "technique_name": "Cloud Service Discovery",
+    "tactic": "Discovery",
+    "applicable_formats": ["cloudtrail", "azure_activity", "gcp_audit"],
+    "tp_pattern": "Burst of List/Describe calls across many services from a principal with no discovery baseline.",
+    "fp_pattern": "New engineer onboarding, or an inventory/cost tool (Steampipe, Cloud Custodian) doing the same enumeration."
+  },
+  {
+    "technique_id": "T1537",
+    "technique_name": "Transfer Data to Cloud Account",
+    "tactic": "Exfiltration",
+    "applicable_formats": ["cloudtrail", "gcp_audit"],
+    "tp_pattern": "Bucket/object ACL change granting an external account access, followed by high-volume GetObject calls.",
+    "fp_pattern": "Legitimate cross-account data share set up for a partner integration."
+  },
+  {
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "Encoded/obfuscated command line, unusual parent process (e.g. winword.exe -> powershell.exe).",
+    "fp_pattern": "Legit admin script or RMM tool using -EncodedCommand for routine automation, normal parent process."
+  },
+  {
+    "technique_id": "T1055",
+    "technique_name": "Process Injection",
+    "tactic": "Defense Evasion",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "CreateRemoteThread/QueueUserAPC (Sysmon Event 8) targeting an unrelated process.",
+    "fp_pattern": "EDR/AV self-protection hooking, rare but included so the rule isn't a pure TP-only tripwire."
+  },
+  {
+    "technique_id": "T1003",
+    "technique_name": "OS Credential Dumping",
+    "tactic": "Credential Access",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "Process opens lsass.exe with suspicious access rights (Sysmon Event 10) from a non-standard tool.",
+    "fp_pattern": "Legit EDR agent or backup/monitoring tool that also touches lsass memory with broad access rights."
+  },
+  {
+    "technique_id": "T1547.001",
+    "technique_name": "Registry Run Keys / Startup Folder",
+    "tactic": "Persistence",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "New Run key pointing to a script in a user-writable temp path.",
+    "fp_pattern": "Legit software installer registering a startup entry under Program Files."
+  },
+  {
+    "technique_id": "T1053.005",
+    "technique_name": "Scheduled Task",
+    "tactic": "Persistence / Execution",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "Task created to run a script from Downloads/Temp on a schedule, shortly after a suspicious download.",
+    "fp_pattern": "IT-deployed scheduled task for patching or reporting, created via GPO or SCCM."
+  },
+  {
+    "technique_id": "T1021.001",
+    "technique_name": "Remote Desktop Protocol",
+    "tactic": "Lateral Movement",
+    "applicable_formats": ["sysmon"],
+    "tp_pattern": "RDP logon from an atypical source host/user pairing outside business hours, followed by further internal connections.",
+    "fp_pattern": "Legit helpdesk remote support session outside normal hours."
+  },
+  {
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "tactic": "Credential Access",
+    "applicable_formats": ["cloudtrail", "azure_activity", "sysmon"],
+    "tp_pattern": "High-volume failed auth attempts from one source against one or more accounts, eventually succeeding.",
+    "fp_pattern": "Misconfigured service or script retrying with a stale credential, no eventual success, no follow-on activity."
+  }
+]

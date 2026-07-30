@@ -1,0 +1,20 @@
+# Generated output
+output/
+output_*/
+
+# Blog drafts, handled separately in the portfolio site
+blog/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
